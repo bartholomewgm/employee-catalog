@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Employees</title>
+</head>
+
+<body>
+
+    <h1>Сотрудники</h1>
+
+    <form method="get">
+        <input type="text" name="search" placeholder="Поиск по ФИО">
+        <button type="submit">Поиск</button>
+    </form>
+
+    <table border="1">
+        <tr>
+            <th><a href="?sort=full_name">ФИО</a></th>
+            <th><a href="?sort=position">Должность</a></th>
+            <th><a href="?sort=hire_date">Дата найма</a></th>
+            <th><a href="?sort=salary">Зарплата</a></th>
+            <th>Начальник</th>
+            <th>Изменить</th>
+        </tr>
+
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.full_name }}</td>
+            <td>{{ emp.position }}</td>
+            <td>{{ emp.hire_date }}</td>
+            <td>{{ emp.salary }}</td>
+            <td>{{ emp.manager.full_name if emp.manager else "—" }}</td>
+
+            <td>
+                <form method="post" action="/update_manager/{{ emp.id }}">
+                    <input type="number" name="manager_id" placeholder="ID">
+                    <button type="submit">Обновить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>
