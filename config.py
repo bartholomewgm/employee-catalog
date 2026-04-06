@@ -7,3 +7,4 @@ class Config:
         "postgresql://user:password@localhost/employees_db"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SECRET_KEY = "secret-key"

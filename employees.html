@@ -7,21 +7,21 @@
 
 <body>
 
-    <h1>Сотрудники</h1>
+    <h1>Employees</h1>
 
     <form method="get">
-        <input type="text" name="search" placeholder="Поиск по ФИО">
-        <button type="submit">Поиск</button>
+        <input type="text" name="search" placeholder="Search">
+        <button type="submit">Search</button>
     </form>
 
     <table border="1">
         <tr>
-            <th><a href="?sort=full_name">ФИО</a></th>
-            <th><a href="?sort=position">Должность</a></th>
-            <th><a href="?sort=hire_date">Дата найма</a></th>
-            <th><a href="?sort=salary">Зарплата</a></th>
-            <th>Начальник</th>
-            <th>Изменить</th>
+            <th><a href="?sort=full_name">Name</a></th>
+            <th><a href="?sort=position">Position</a></th>
+            <th><a href="?sort=hire_date">Hire Date</a></th>
+            <th><a href="?sort=salary">Salary</a></th>
+            <th>Manager</th>
+            <th>Update</th>
         </tr>
 
         {% for emp in employees %}
@@ -30,12 +30,12 @@
             <td>{{ emp.position }}</td>
             <td>{{ emp.hire_date }}</td>
             <td>{{ emp.salary }}</td>
-            <td>{{ emp.manager.full_name if emp.manager else "—" }}</td>
+            <td>{{ emp.manager.full_name if emp.manager else "-" }}</td>
 
             <td>
                 <form method="post" action="/update_manager/{{ emp.id }}">
-                    <input type="number" name="manager_id" placeholder="ID">
-                    <button type="submit">Обновить</button>
+                    <input type="number" name="manager_id" placeholder="Manager ID">
+                    <button type="submit">Update</button>
                 </form>
             </td>
         </tr>

@@ -11,7 +11,7 @@ def create_app():
 
     db.init_app(app)
 
-    from app.routes import main
+    from employee_catalog.routes import main
     app.register_blueprint(main)
 
     return app
